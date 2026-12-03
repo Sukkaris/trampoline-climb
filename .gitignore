@@ -1,0 +1,5 @@
+# 個人の設定・作業用ファイル
+.claude/settings.local.json
+_work/
+Thumbs.db
+desktop.ini
