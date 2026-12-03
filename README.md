@@ -21,9 +21,30 @@ iPhone向けのブラウザゲーム。指でなぞった線がトランポリ�
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | ゲーム本体 |
+| `index.html` | 画面の骨組み |
+| `css/style.css` | 見た目（タイトル・結果画面の窓やボタン） |
+| `js/version.js` | 版番号（画面表示と Service Worker のキャッシュ名が共通で読む） |
+| `js/config.js` | 配色・**遊びの調整値（TUNING）**・スキン |
+| `js/storage.js` | 記録の保存 |
+| `js/sprites.js` | ドット絵の生成と景色 |
+| `js/render.js` | 描画 |
+| `js/physics.js` | ゲーム状態・物理・障害物 |
+| `js/input.js` | 指の操作 |
+| `js/screens.js` | 画面遷移とメインループ |
+| `sw.js` | Service Worker（オフライン対応） |
+| `manifest.webmanifest` | PWA の設定 |
+| `fonts/` | DotGothic16（使用文字のサブセット）と `OFL.txt` |
+| `icons/` | アプリのアイコン |
+| `tools/` | アイコン生成・フォントのサブセット化のスクリプト |
 | `CHANGELOG.md` | 変更履歴 |
 | `CLAUDE.md` | 開発指示書（仕様・デザイン・版管理のルール） |
+
+### 版を上げるとき
+
+1. `js/version.js` の `VERSION` を書き換える（Service Worker のキャッシュ名も自動で揃う）
+2. ファイルを増やした場合は `sw.js` の `FILES` に足す
+3. 新しい漢字を画面に出す場合は `tools/subset_font.py` でフォントを作り直す
+4. `CHANGELOG.md` に記録する
 
 ## 版管理
 
