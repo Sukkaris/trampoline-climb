@@ -1,3 +1,3 @@
 // 版番号。ゲーム画面の表示と Service Worker のキャッシュ名の両方がここを読む。
 // 版を上げるときはここだけを書き換える。
-const VERSION = 'v0.2.0';
+const VERSION = 'v0.3.0';

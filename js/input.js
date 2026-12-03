@@ -18,7 +18,8 @@ function release(e){
     if (Math.abs(ny) < 0.05){ if ((ball.x - ax)*nx + (ball.y - ay)*ny < 0){ nx = -nx; ny = -ny; } }
     else if (ny < 0){ nx = -nx; ny = -ny; }
     const t = strength(L);
-    line = {ax, ay, bx, by, nx, ny, speed:speedFor(L), color:strColor(t), used:0};
+    line = {ax, ay, bx, by, nx, ny, speed:speedFor(L), color:strColor(t), str:t, used:0};
+    Sound.sfx.draw(t);
   }
   drag = null;
 }

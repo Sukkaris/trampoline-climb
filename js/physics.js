@@ -31,6 +31,11 @@ function newGame(){
   ball.vy = P.vStart;
   state = 'play';
   $('title').classList.add('hidden'); $('over').classList.add('hidden');
+  try {
+    Sound.start();               // iPhone はボタンを押した瞬間にしか音を起動できない
+    Sound.music('sky');
+    Sound.sfx.net();             // ネットからの打ち上げ
+  } catch(e) {}                  // 音で失敗しても遊びは止めない
 }
 
 // ---- 障害物（高さで段階的に増える。星空の少し上から宇宙仕様） ----
@@ -73,6 +78,7 @@ function step(h){
     if (ball.vy < 0 && ball.y - R <= ny){
       ball.y = ny + R; ball.vy = P.vNet; ball.vx *= T.netKeepVx;
       net.uses--; netFlash = 0.35; burst(ball.x, ny, C.orange, 10);
+      Sound.sfx.net();
     }
   }
 
@@ -88,6 +94,7 @@ function step(h){
       ball.x = cx + nx*(R + 0.5); ball.y = cy + ny*(R + 0.5);
       burst(cx, cy, line.color, 12);
       line.used = 0.4; line.hitT = t;          // たわみ演出に入る
+      Sound.sfx.bounce(line.str);
     }
   }
 
@@ -97,13 +104,14 @@ function step(h){
     if (b.type === 'balloon' || b.type === 'meteor'){   // 割れる／砕けて少し減速
       if (ball.vy > 0) ball.vy *= T.popKeepVy;
       ball.vx *= T.popKeepVx;
-      if (b.type === 'balloon') burst(b.x, b.y, BALLOON_COLS[b.ci], 14);
-      else { burst(b.x, b.y, C.slate, 10); burst(b.x, b.y, C.orange, 6); }
+      if (b.type === 'balloon'){ burst(b.x, b.y, BALLOON_COLS[b.ci], 14); Sound.sfx.pop(); }
+      else { burst(b.x, b.y, C.slate, 10); burst(b.x, b.y, C.orange, 6); Sound.sfx.crush(); }
       obs.splice(i, 1);
     } else if (b.cool <= 0){                              // 鳥・UFO：横へ弾く
       ball.vx = (Math.sign(ball.x - b.x) || b.dir) * LW * T.flyerPush;
       if (ball.vy > 0) ball.vy *= T.flyerKeepVy;
       b.cool = T.flyerCool; burst(ball.x, ball.y, b.type === 'ufo' ? C.cyan : C.white, 8);
+      if (b.type === 'ufo') Sound.sfx.ufo(); else Sound.sfx.bird();
     }
   }
 }
@@ -136,5 +144,6 @@ function update(dt){
   while (nextSpawnY < cam + LH * 2){ spawnBand(nextSpawnY); nextSpawnY += LH * T.bandGap; }
 
   maxY = Math.max(maxY, ball.y);
+  if (heightM() >= T.spaceM) Sound.music('space');   // 宇宙に入ったら曲を切り替える
   if (ball.y + P.R < cam) gameOver();
 }
