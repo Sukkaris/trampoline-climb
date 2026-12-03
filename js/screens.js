@@ -9,7 +9,19 @@ function gameOver(){
   const news = SKINS.filter(s => s.req > before && s.req <= save.best).map(s => s.name);
   $('unlocks').textContent = news.length ? `あたらしいボール：${news.join('・')}` : '';
   $('over').classList.remove('hidden');
+  Sound.music(null);
+  Sound.sfx.over();
+  if (m > before) Sound.sfx.best(0.55);          // 自己ベスト更新
+  if (news.length) Sound.sfx.skin(1.1);          // スキン解放
 }
+// 音のオン／オフ（タイトル画面）
+function renderSound(){ $('soundBtn').textContent = `おと：${Sound.enabled() ? 'オン' : 'オフ'}`; }
+$('soundBtn').addEventListener('click', () => {
+  Sound.start();
+  Sound.setEnabled(!Sound.enabled());
+  if (Sound.enabled()) Sound.sfx.draw(1);
+  renderSound();
+});
 function renderSkins(){
   $('skins').innerHTML = SKINS.map(s => {
     const ok = unlocked(s);
@@ -25,7 +37,7 @@ $('skins').addEventListener('click', e => {
   save.skin = s.id; persist(); renderSkins();
 });
 function toTitle(){
-  state = 'title'; initWorld(); renderSkins();
+  state = 'title'; initWorld(); renderSkins(); renderSound();
   $('over').classList.add('hidden'); $('title').classList.remove('hidden');
 }
 $('startBtn').addEventListener('click', newGame);

@@ -21,6 +21,7 @@ h2{margin:0;font-size:18px;font-weight:400}
 .btn{font-family:inherit;font-size:20px;min-height:48px;padding:8px 36px;border:3px solid var(--ink);border-radius:0;background:var(--orange);color:var(--ink);box-shadow:0 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 .btn.sub{background:#94b0c2;font-size:16px;padding:6px 24px}
+.btn.mini{font-size:14px;min-height:36px;padding:2px 16px}
 .skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%}
 .sk{font-family:inherit;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;background:rgba(0,0,0,.2);border:3px solid transparent;color:var(--white);padding:4px;cursor:pointer}
 .sk img{width:33px;height:33px;image-rendering:pixelated}

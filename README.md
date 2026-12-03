@@ -25,7 +25,8 @@ iPhone向けのブラウザゲーム。指でなぞった線がトランポリ�
 | `css/style.css` | 見た目（タイトル・結果画面の窓やボタン） |
 | `js/version.js` | 版番号（画面表示と Service Worker のキャッシュ名が共通で読む） |
 | `js/config.js` | 配色・**遊びの調整値（TUNING）**・スキン |
-| `js/storage.js` | 記録の保存 |
+| `js/storage.js` | 記録と設定の保存 |
+| `js/audio.js` | 効果音と BGM（コードで鳴らす電子音。曲の楽譜もここ） |
 | `js/sprites.js` | ドット絵の生成と景色 |
 | `js/render.js` | 描画 |
 | `js/physics.js` | ゲーム状態・物理・障害物 |
