@@ -19,8 +19,25 @@ function renderSound(){ $('soundBtn').textContent = `おと：${Sound.enabled() 
 $('soundBtn').addEventListener('click', () => {
   Sound.start();
   Sound.setEnabled(!Sound.enabled());
-  if (Sound.enabled()) Sound.sfx.draw(1);
+  if (Sound.enabled()){ Sound.sfx.draw(1); Sound.music('title'); }   // オンに戻したらタイトル曲も再開
   renderSound();
+});
+
+// ---- あそびかた：ゲーム内と同じスプライトを、ぼかさず整数倍に拡大して見せる ----
+const HOW_SPR = {balloon:balloonSpr[0], bird:birdSpr[0], meteor:meteorSpr, ufo:ufoSpr[0]};
+const HOW_ZOOM = 3;
+document.querySelectorAll('#howto img[data-spr]').forEach(img => {
+  const s = HOW_SPR[img.dataset.spr];
+  img.src = s.toDataURL();
+  img.width = s.width * HOW_ZOOM; img.height = s.height * HOW_ZOOM;
+});
+$('strSw').innerHTML = STR_COLS.map(c => `<i style="background:${c}"></i>`).join('');
+$('howBtn').addEventListener('click', () => {
+  $('title').classList.add('hidden'); $('howto').classList.remove('hidden');
+  $('howBody').scrollTop = 0;
+});
+$('howBackBtn').addEventListener('click', () => {
+  $('howto').classList.add('hidden'); $('title').classList.remove('hidden');
 });
 function renderSkins(){
   $('skins').innerHTML = SKINS.map(s => {
@@ -38,7 +55,8 @@ $('skins').addEventListener('click', e => {
 });
 function toTitle(){
   state = 'title'; initWorld(); renderSkins(); renderSound();
-  $('over').classList.add('hidden'); $('title').classList.remove('hidden');
+  $('over').classList.add('hidden'); $('howto').classList.add('hidden'); $('title').classList.remove('hidden');
+  Sound.music('title');   // 音がまだ起動していなければ、最初のタップで流れ始める
 }
 $('startBtn').addEventListener('click', newGame);
 $('retryBtn').addEventListener('click', newGame);

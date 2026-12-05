@@ -1,5 +1,5 @@
 // ==== 音：Web Audio API でコードから鳴らすレトロな電子音（音声ファイルは使わない） ====
-// iPhone は画面を触るまで音を出せないため、「はじめる」などのボタンで Sound.start() を呼んで起動する。
+// iPhone は画面を触るまで音を出せないため、画面のどこかを最初に触った時点（下の wake）で Sound.start() を呼んで起動する。
 
 const Sound = (() => {
   let ac = null, master, sfxBus, musicBus, noiseBuf;
@@ -24,6 +24,8 @@ const Sound = (() => {
     }
     if (ac.state !== 'running') ac.resume().catch(() => {});
     master.gain.value = enabled() ? VOL.master : 0;
+    // 音の起動前に頼まれていた曲（タイトル曲など）があれば、ここで流し始める
+    if (current && !songGain){ const c = current; current = null; music(c); }
   }
   // アプリを裏に回したら止め、戻ったら再開する
   document.addEventListener('visibilitychange', () => {
@@ -31,9 +33,14 @@ const Sound = (() => {
     if (document.hidden) ac.suspend().catch(() => {});
     else ac.resume().catch(() => {});
   });
-  // 電話の着信などで止まったときは、次に画面を触ったときに再開する
+  // 画面のどこかを最初に触った時点で音を起動する（タイトル曲を流すため。「はじめる」だけに頼らない）。
+  // 電話の着信などで止まったときも、次に画面を触ったときに再開する
   // （古い iPhone は touchend / click しか「タップ」と認めないので、それも見る）
-  const wake = () => { if (ac && ac.state !== 'running') ac.resume().catch(() => {}); };
+  // 「おと：オフ」の間は起動しない
+  const wake = () => {
+    if (enabled()) start();
+    else if (ac && ac.state !== 'running') ac.resume().catch(() => {});
+  };
   for (const ev of ['pointerdown', 'touchend', 'click']) window.addEventListener(ev, wake, true);
 
   function setEnabled(v){
@@ -85,6 +92,8 @@ const Sound = (() => {
     // トランポリンで跳ねた：強さで音程が上がる
     bounce: t => { tone('square', 160 + 160*t, 420 + 900*t, 0.2, 0.45); tone('triangle', 80 + 80*t, 210 + 450*t, 0.22, 0.6); },
     net:    () => { tone('triangle', 110, 300, 0.25, 0.8); tone('square', 220, 440, 0.08, 0.15); },
+    // ネットの最後の1回：いつもの音に、ちぎれる雑音と下がっていく音を重ねる（最後の命綱が切れた）
+    netLast: () => { sfx.net(); noise(0.09, 0.8, 5000, 0.04); tone('square', 620, 70, 0.55, 0.28, 0.08); tone('triangle', 300, 60, 0.6, 0.5, 0.1); },
     pop:    () => { noise(0.12, 0.7, 6000); tone('square', 1000, 400, 0.05, 0.25); },
     crush:  () => { noise(0.4, 0.9, 1800); tone('square', 140, 45, 0.3, 0.4); },
     bird:   () => { tone('square', 1300, 2100, 0.05, 0.2); tone('square', 2100, 1400, 0.07, 0.2, 0.06); },
@@ -97,6 +106,16 @@ const Sound = (() => {
   // ---- BGM：短いループ。8分音符1つ = 1こま、'-' は伸ばす、'.' は休み ----
   // 地上〜夜空は明るい曲、宇宙（TUNING.spaceM から）は静かで不思議な曲
   const SONGS = {
+    // タイトル：空へ昇る前の、明るくのんびりした曲（地上の曲よりゆったり、別の調）
+    title: {
+      bpm: 104,
+      lead: {type:'square', vol:0.28, notes:
+        'F5 -  A5 -  C6 -  A5 -  D5 -  F5 -  A5 -  G5 F5 A#4 -  D5 -  F5 -  D5 -  E5 -  G5 -  C6 -  -  -  ' +
+        'A5 -  C6 -  A5 -  F5 -  D5 -  F5 -  A5 -  -  F5 A#4 -  D5 -  E5 -  G5 -  F5 -  -  -  -  -  .  .  '},
+      bass: {type:'triangle', vol:0.85, notes:
+        'F3 -  -  -  C3 -  -  -  D3 -  -  -  A2 -  -  -  A#2 -  -  -  F2 -  -  -  C3 -  -  -  G2 -  -  -  ' +
+        'F3 -  -  -  C3 -  -  -  D3 -  -  -  A2 -  -  -  A#2 -  -  -  C3 -  -  -  F2 -  -  -  .  .  .  .  '},
+    },
     sky: {
       bpm: 140,
       lead: {type:'square', vol:0.35, notes:
