@@ -78,7 +78,7 @@ function step(h){
     if (ball.vy < 0 && ball.y - R <= ny){
       ball.y = ny + R; ball.vy = P.vNet; ball.vx *= T.netKeepVx;
       net.uses--; netFlash = 0.35; burst(ball.x, ny, C.orange, 10);
-      Sound.sfx.net();
+      if (net.uses === 0) Sound.sfx.netLast(); else Sound.sfx.net();   // 最後の1回だけ別の音
     }
   }
 

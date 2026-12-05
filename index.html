@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#41a6f6">
-<title>トランポリン・クライム 試作</title>
+<title>トランポリン・クライム</title>
 
 <!-- PWA（ホーム画面に追加して全画面・オフラインで遊ぶ） -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,12 +24,49 @@
 
 <div id="title" class="ov">
   <div class="win">
-    <h1 class="logo">トランポリン<br>クライム<small>（仮題・試作版）</small></h1>
-    <div class="how">指でなぞって離すと、その線がトランポリンになる。<br>短い線ほど高く、線と垂直の向きへ跳ねる。<br>線は1本だけ。跳ねたら消える。<br>落ちたら終わり（下のネットは3回まで受け止める）。</div>
+    <h1 class="logo">トランポリン<br>クライム</h1>
     <div class="skins" id="skins"></div>
     <button class="btn" id="startBtn">はじめる</button>
+    <button class="btn sub" id="howBtn">あそびかた</button>
     <button class="btn sub mini" id="soundBtn">おと：オン</button>
     <div class="ver"><span id="best1"></span>　<span id="ver"></span></div>
+  </div>
+</div>
+
+<!-- あそびかた：窓の中だけがスクロールする -->
+<div id="howto" class="ov hidden">
+  <div class="win howwin">
+    <h2>あそびかた</h2>
+    <div class="howbody" id="howBody">
+      <h3>そうさ</h3>
+      <ul>
+        <li>指でなぞって離すと、その線がトランポリンになる。なぞっている間は点線で、まだ当たらない。</li>
+        <li>短い線ほど高く跳ぶ。線と垂直の向きへ跳ねる。</li>
+        <li>トランポリンは1本だけ。新しく引くと前の線は消え、一度跳ねても消える。</li>
+        <li>布の色で強さが分かる。青っぽいほど弱く、赤っぽいほど強い。
+          <div class="strbar"><span>よわい</span><span class="sw" id="strSw"></span><span>つよい</span></div>
+        </li>
+      </ul>
+      <h3>ルール</h3>
+      <ul>
+        <li>到達した一番高い所がスコア。</li>
+        <li>画面の下に落ちたら終わり。</li>
+        <li>下のネットは3回まで受け止めてくれる（右上の四角が残りの回数）。</li>
+        <li>左右の端では跳ね返る。</li>
+      </ul>
+      <h3>しょうがいぶつ</h3>
+      <p class="note">当たっても終わりにはならない。</p>
+      <div class="obs"><img data-spr="balloon" alt=""><div><b>ふうせん</b>当たると割れて、少し勢いが落ちる。</div></div>
+      <div class="obs"><img data-spr="bird" alt=""><div><b>とり</b>左右に飛んでいる。当たると横に弾き飛ばされる。</div></div>
+      <div class="obs"><img data-spr="meteor" alt=""><div><b>いんせき</b>宇宙（250mより上）で風船の代わりに現れる。当たると砕けて、少し勢いが落ちる。</div></div>
+      <div class="obs"><img data-spr="ufo" alt=""><div><b>ユーフォー</b>宇宙で鳥の代わりに現れる。当たると横に弾き飛ばされる。</div></div>
+      <p class="note">高く昇るほど数が増え、動くものも増える。</p>
+      <h3>ボールの解放</h3>
+      <ul>
+        <li>最高記録が伸びると、新しい色のボールが使えるようになる（タイトル画面で選べる）。</li>
+      </ul>
+    </div>
+    <button class="btn sub" id="howBackBtn">もどる</button>
   </div>
 </div>
 
