@@ -59,12 +59,21 @@ const TUNING = {
   flyerCool:    0.6,       // 鳥・UFO：再ヒット防止の時間（秒）
 };
 
+// ---- キャラクターの見た目（描き方だけの調整値。物理には影響しない） ----
+const CHARA_VIEW = {
+  squatTime:  0.1,         // トランポリン・ネットで跳ねた直後、しゃがみの絵を出す時間（秒）
+  apexVy:     0.15,        // 縦の速さの大きさがこれ未満の間は「頂点付近」として通常の絵（開始時の打ち上げ速度 × この値）
+  flipVx:     0.03,        // 横の速さがこれ未満なら向きを変えない（LW × この値 / 秒）
+};
+
 // ---- 見た目（スキン）：type を持たせ、後からキャラクターを追加できる形 ----
+// unlock.type: start＝はじめから / height＝最高記録(m) / breaks＝風船・隕石を壊した累計 / plays＝遊んだ回数
+// キャラクター（type:'chara'）は js/characters.js でこの後ろに足す
 const SKINS = [
-  {id:'red',    type:'ball', name:'あか',     main:C.red,    shade:C.plum,  req:0},
-  {id:'blue',   type:'ball', name:'あお',     main:C.sky,    shade:C.blue,  req:15},
-  {id:'green',  type:'ball', name:'みどり',   main:C.green,  shade:C.teal,  req:40},
-  {id:'yellow', type:'ball', name:'きいろ',   main:C.yellow, shade:C.orange,req:80},
-  {id:'purple', type:'ball', name:'むらさき', main:C.plum,   shade:C.dark,  req:150},
-  {id:'silver', type:'ball', name:'しろがね', main:C.silver, shade:C.slate, req:300},
+  {id:'red',    type:'ball', name:'あか',     main:C.red,    shade:C.plum,  unlock:{type:'start'}},
+  {id:'blue',   type:'ball', name:'あお',     main:C.sky,    shade:C.blue,  unlock:{type:'height', target:15}},
+  {id:'green',  type:'ball', name:'みどり',   main:C.green,  shade:C.teal,  unlock:{type:'height', target:40}},
+  {id:'yellow', type:'ball', name:'きいろ',   main:C.yellow, shade:C.orange,unlock:{type:'height', target:80}},
+  {id:'purple', type:'ball', name:'むらさき', main:C.plum,   shade:C.dark,  unlock:{type:'height', target:150}},
+  {id:'silver', type:'ball', name:'しろがね', main:C.silver, shade:C.slate, unlock:{type:'height', target:300}},
 ];

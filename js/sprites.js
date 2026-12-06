@@ -22,8 +22,29 @@ const ballSprite = sk => mkSprite(11, 11, (i, j) => {
   if ((i - 5) + (j - 5) > 2.2 && d > 2.4) return sk.shade;
   return sk.main;
 });
-const SPR = {};
-SKINS.forEach(s => SPR[s.id] = ballSprite(s));
+// キャラクター：文字の絵（1文字＝1ドット、'.' は透明）から作る。周囲1ドットぶん大きくして縁取りを付ける
+const charaSprite = rows => mkSprite(rows[0].length + 2, rows.length + 2, (i, j) => {
+  const ch = (rows[j - 1] || '')[i - 1];
+  return ch && ch !== '.' ? CHARA_PAL[ch] : null;
+});
+const flipSprite = s => {
+  const c = document.createElement('canvas'); c.width = s.width; c.height = s.height;
+  const x = c.getContext('2d'); x.translate(s.width, 0); x.scale(-1, 1); x.drawImage(s, 0, 0);
+  return c;
+};
+// SPR[id]：一覧やボタンに出す絵（キャラクターは idle の右向き）
+// CSPR[id][モーション]：{r: 右向き, l: 左向き}。起動時に一度だけ作って使い回す
+const SPR = {}, CSPR = {};
+SKINS.forEach(s => {
+  if (s.type === 'chara'){
+    CSPR[s.id] = {};
+    for (const [m, rows] of Object.entries(s.frames)){
+      const r = charaSprite(rows);
+      CSPR[s.id][m] = {r, l: flipSprite(r)};
+    }
+    SPR[s.id] = CSPR[s.id].idle.r;
+  } else SPR[s.id] = ballSprite(s);
+});
 const BALLOON_COLS = [C.red, C.yellow, C.cyan, C.lime, C.orange];
 const balloonSpr = BALLOON_COLS.map(col => mkSprite(11, 13, (i, j) => {
   if (i === 5 && j === 10) return col;
