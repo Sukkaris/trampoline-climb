@@ -25,8 +25,8 @@
 <div id="title" class="ov">
   <div class="win">
     <h1 class="logo">トランポリン<br>クライム</h1>
-    <div class="skins" id="skins"></div>
     <button class="btn" id="startBtn">はじめる</button>
+    <button class="btn sub pickbtn" id="pickBtn"><img id="pickImg" alt="">えらぶ</button>
     <button class="btn sub" id="howBtn">あそびかた</button>
     <button class="btn sub mini" id="soundBtn">おと：オン</button>
     <div class="ver"><span id="best1"></span>　<span id="ver"></span></div>
@@ -61,12 +61,27 @@
       <div class="obs"><img data-spr="meteor" alt=""><div><b>いんせき</b>宇宙（250mより上）で風船の代わりに現れる。当たると砕けて、少し勢いが落ちる。</div></div>
       <div class="obs"><img data-spr="ufo" alt=""><div><b>ユーフォー</b>宇宙で鳥の代わりに現れる。当たると横に弾き飛ばされる。</div></div>
       <p class="note">高く昇るほど数が増え、動くものも増える。</p>
-      <h3>ボールの解放</h3>
+      <h3>ボール・キャラクターの解放</h3>
       <ul>
-        <li>最高記録が伸びると、新しい色のボールが使えるようになる（タイトル画面で選べる）。</li>
+        <li>最高記録・壊した数・遊んだ回数に応じて、新しい見た目が使えるようになる。</li>
+        <li>タイトル画面の「えらぶ」から選べる。</li>
       </ul>
     </div>
     <button class="btn sub" id="howBackBtn">もどる</button>
+  </div>
+</div>
+
+<!-- えらぶ：ボールとキャラクターを選ぶ。窓の中だけがスクロールする -->
+<div id="pick" class="ov hidden">
+  <div class="win howwin">
+    <h2>えらぶ</h2>
+    <div class="howbody" id="pickBody">
+      <h3>ボール</h3>
+      <div class="skins" id="skinsBall"></div>
+      <h3>キャラクター</h3>
+      <div class="skins" id="skinsChara"></div>
+    </div>
+    <button class="btn sub" id="pickBackBtn">もどる</button>
   </div>
 </div>
 
@@ -86,6 +101,7 @@
 <!-- 読み込み順に意味がある（後のファイルが前のファイルの定義を使う） -->
 <script src="js/version.js"></script>
 <script src="js/config.js"></script>
+<script src="js/characters.js"></script>
 <script src="js/storage.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/sprites.js"></script>

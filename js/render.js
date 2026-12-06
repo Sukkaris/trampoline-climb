@@ -149,9 +149,22 @@ function drawWorld(){
   }
   // 粒
   for (const p of parts){ if (p.life > 0.15 || Math.floor(p.life * 30) % 2) px(Math.round(p.x), Math.round(sy(p.y)), p.color); }
-  // ボール
-  const s = SPR[currentSkin().id];
-  spr(s, ball.x - 5, sy(ball.y) - 5);
+  // ボール／キャラクター
+  const sk = currentSkin();
+  if (sk.type === 'chara'){
+    // 絵の中心を当たり判定の丸の中心に揃える（判定は変えない。絵が少しはみ出すのは承知の上）
+    const s = CSPR[sk.id][charaMotion()][facing < 0 ? 'l' : 'r'];
+    o.drawImage(s, Math.round(ball.x - s.width / 2), Math.round(sy(ball.y) - s.height / 2));
+  } else {
+    spr(SPR[sk.id], ball.x - 5, sy(ball.y) - 5);
+  }
+}
+// キャラクターのモーション（上から順に判定）
+function charaMotion(){
+  if (squatT > 0) return 'squat';                                  // 跳ねた直後
+  if (state === 'title') return 'idle';                            // タイトル・開始前
+  if (Math.abs(ball.vy) < P.vStart * CHARA_VIEW.apexVy) return 'idle';   // 頂点付近
+  return ball.vy > 0 ? 'rise' : 'fall';
 }
 
 function drawTrampoline(l){

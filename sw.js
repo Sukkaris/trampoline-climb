@@ -10,6 +10,7 @@ const FILES = [
   'css/style.css',
   'js/version.js',
   'js/config.js',
+  'js/characters.js',
   'js/storage.js',
   'js/audio.js',
   'js/sprites.js',

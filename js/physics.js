@@ -3,6 +3,8 @@ const T = TUNING;
 
 let state = 'title';
 let P = {}, ball, cam, net, line, drag, obs, parts, maxY, startY, nextSpawnY, time = 0, netFlash;
+// 見た目だけの状態（物理には使わない）：しゃがみの残り時間・向き（1＝右、-1＝左）・今回壊した数
+let squatT = 0, facing = 1, runBreaks = 0;
 
 function setupPhysics(){
   const g = LH * T.gravity, v = h => Math.sqrt(2 * g * h);
@@ -23,12 +25,14 @@ function initWorld(){
   ball = {x:LW/2, y:startY + P.R, vx:0, vy:0};
   line = null; drag = null; obs = []; parts = [];
   maxY = ball.y; netFlash = 0;
+  squatT = 0; facing = 1; runBreaks = 0;
   nextSpawnY = LH * T.firstBand;
   while (nextSpawnY < LH * 2){ spawnBand(nextSpawnY); nextSpawnY += LH * T.bandGap; }
 }
 function newGame(){
   initWorld();
   ball.vy = P.vStart;
+  squatT = CHARA_VIEW.squatTime;   // 開始時の打ち上げもしゃがみの絵から
   state = 'play';
   $('title').classList.add('hidden'); $('over').classList.add('hidden');
   try {
@@ -78,6 +82,7 @@ function step(h){
     if (ball.vy < 0 && ball.y - R <= ny){
       ball.y = ny + R; ball.vy = P.vNet; ball.vx *= T.netKeepVx;
       net.uses--; netFlash = 0.35; burst(ball.x, ny, C.orange, 10);
+      squatT = CHARA_VIEW.squatTime;
       if (net.uses === 0) Sound.sfx.netLast(); else Sound.sfx.net();   // 最後の1回だけ別の音
     }
   }
@@ -94,6 +99,7 @@ function step(h){
       ball.x = cx + nx*(R + 0.5); ball.y = cy + ny*(R + 0.5);
       burst(cx, cy, line.color, 12);
       line.used = 0.4; line.hitT = t;          // たわみ演出に入る
+      squatT = CHARA_VIEW.squatTime;
       Sound.sfx.bounce(line.str);
     }
   }
@@ -104,6 +110,7 @@ function step(h){
     if (b.type === 'balloon' || b.type === 'meteor'){   // 割れる／砕けて少し減速
       if (ball.vy > 0) ball.vy *= T.popKeepVy;
       ball.vx *= T.popKeepVx;
+      runBreaks++;                                      // 壊した数（ゲームオーバー時に累計へ足す）
       if (b.type === 'balloon'){ burst(b.x, b.y, BALLOON_COLS[b.ci], 14); Sound.sfx.pop(); }
       else { burst(b.x, b.y, C.slate, 10); burst(b.x, b.y, C.orange, 6); Sound.sfx.crush(); }
       obs.splice(i, 1);
@@ -117,6 +124,7 @@ function step(h){
 }
 
 function update(dt){
+  squatT = Math.max(0, squatT - dt);     // 先に減らす（この後の跳ねで付けたしゃがみが、まる0.1秒見えるように）
   const n = Math.ceil(dt / (1/240));
   for (let i = 0; i < n; i++) step(dt / n);
   if (line && line.used){ line.used -= dt; if (line.used <= 0) line = null; }
@@ -138,6 +146,7 @@ function update(dt){
   for (const p of parts){ p.x += p.vx*dt; p.y += p.vy*dt; p.vy -= LH*0.8*dt; p.life -= dt; }
   parts = parts.filter(p => p.life > 0);
   netFlash = Math.max(0, netFlash - dt);
+  if (Math.abs(ball.vx) >= LW * CHARA_VIEW.flipVx) facing = Math.sign(ball.vx);   // ほぼ真上のときは向きを保つ
 
   const target = ball.y - LH * T.cameraFollow;
   if (target > cam) cam += (target - cam) * Math.min(1, dt * T.cameraSmooth);
